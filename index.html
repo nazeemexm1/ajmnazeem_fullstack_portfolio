@@ -198,14 +198,78 @@
         }
 
         .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-color);
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    padding: 8px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+        /* Mobile Navigation Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: var(--card-bg);
+            z-index: 1002;
+            padding: 80px 30px 30px;
+            transition: right 0.4s ease;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
             color: var(--text-color);
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            font-weight: 500;
+            font-size: 1.2rem;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .close-mobile-nav {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-mobile-nav:hover {
+            color: var(--primary);
         }
 
         /* Hero Section with Your Image */
@@ -1811,6 +1875,30 @@
                 flex-direction: column;
                 align-items: center;
             }
+            
+            .repos-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .references-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .education-certs {
+                grid-template-columns: 1fr;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .personal-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 576px) {
@@ -1832,6 +1920,30 @@
 
             .contact-form {
                 padding: 2rem 1.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-card {
+                margin: 0 auto;
+                max-width: 100%;
+            }
+            
+            .repo-card, .edu-cert-card, .activity-card, .reference-card {
+                padding: 1.5rem;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 1rem;
             }
         }
     </style>
@@ -1873,6 +1985,26 @@
         </div>
     </header>
 
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-mobile-nav">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="mobile-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#repositories">Repositories</a>
+            <a href="#code-runner">Code Runner</a>
+            <a href="#education">Education</a>
+            <a href="#extracurricular">Activities</a>
+            <a href="#references">References</a>
+            <a href="#hire">Hire Me</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
     <!-- Hero Section with Your Image -->
     <section id="home" class="hero">
         <div class="hero-bg"></div>
@@ -1887,7 +2019,7 @@
                 <h1>Mohamed Nazeem</h1>
                 <h2>Full Stack Developer</h2>
                 <p>I build scalable web & mobile applications using Java, Spring Boot, React, and MERN stack. Passionate about creating innovative solutions with modern technologies including Machine Learning and Cloud Computing.</p>
-                <div>
+                <div class="hero-buttons">
                     <a href="#contact" class="btn">
                         <i class="fas fa-paper-plane"></i> Get In Touch
                     </a>
@@ -2520,38 +2652,37 @@ export default AnimalList;</code></pre>
     </section>
 
     <!-- Contact Section -->
-    <!-- Contact Section -->
-<section id="contact" class="contact">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="section-subtitle">Feel free to reach out for collaborations or just a friendly hello</p>
-        </div>
-        <div class="contact-content">
-            <div class="contact-form">
-                <form id="contactForm" action="contact.php" method="POST">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Your Message</label>
-                        <textarea id="message" name="message" class="form-control" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Feel free to reach out for collaborations or just a friendly hello</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm" action="https://formspree.io/f/xdkwznkl" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <!-- Footer -->
     <footer>
@@ -2641,6 +2772,26 @@ export default AnimalList;</code></pre>
         document.body.setAttribute('data-theme', savedTheme);
         themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
 
+        // Mobile Navigation
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeMobileNav = document.querySelector('.close-mobile-nav');
+        
+        mobileMenu.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+        });
+        
+        closeMobileNav.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+        });
+        
+        // Close mobile nav when clicking on a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -2672,32 +2823,6 @@ export default AnimalList;</code></pre>
             }
         });
 
-        // Mobile menu toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
-        
-        mobileMenu.addEventListener('click', () => {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-        });
-
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    navLinks.style.display = 'none';
-                }
-            });
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) {
-                navLinks.style.display = 'flex';
-            } else {
-                navLinks.style.display = 'none';
-            }
-        });
-
         // File upload display
         const fileUpload = document.getElementById('fileUpload');
         const fileName = document.getElementById('fileName');
@@ -2711,154 +2836,137 @@ export default AnimalList;</code></pre>
         });
 
         // Download CV
-document.getElementById('downloadCV').addEventListener('click', function(e) {
-    e.preventDefault();
-    
-    // Show loading state
-    const originalText = this.innerHTML;
-    const originalClasses = this.className;
-    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
-    this.className = 'btn btn-outline';
-    this.disabled = true;
-    
-    // Your CV file path - adjust based on your folder structure
-    const cvUrl = './assets/CV/A.J.M Nazeem - Stack Developer..pdf';
-    
-    // Simulate download process
-    setTimeout(() => {
-        try {
-            // Create download link
-            const link = document.createElement('a');
-            link.href = cvUrl;
-            link.download = 'A.J.M_Nazeem_FullStack_Developer_CV.pdf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            
-            // Success feedback
-            showNotification('📄 CV downloaded successfully!', 'success');
-            
-        } catch (error) {
-            console.error('Download error:', error);
-            // Fallback: Open in new tab
-            window.open(cvUrl, '_blank');
-            showNotification('📄 Opening CV in new tab...', 'info');
-        }
-        
-        // Restore button state
-        this.innerHTML = originalText;
-        this.className = originalClasses;
-        this.disabled = false;
-        
-    }, 1000);
-});
-
-// Notification function
-function showNotification(message, type = 'info') {
-    // Remove existing notifications
-    const existingNotifications = document.querySelectorAll('.custom-notification');
-    existingNotifications.forEach(notification => notification.remove());
-    
-    const notification = document.createElement('div');
-    notification.className = 'custom-notification';
-    notification.style.cssText = `
-        position: fixed;
-        top: 90px;
-        right: 30px;
-        padding: 12px 20px;
-        background: ${type === 'success' ? 'var(--accent)' : 'var(--primary)'};
-        color: white;
-        border-radius: 10px;
-        box-shadow: 0 5px 25px rgba(0,0,0,0.3);
-        z-index: 10000;
-        font-weight: 500;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        animation: slideInRight 0.3s ease;
-        border-left: 4px solid ${type === 'success' ? '#00cec9' : '#6c5ce7'};
-    `;
-    
-    const icon = type === 'success' ? '✓' : '📄';
-    notification.innerHTML = `
-        <span style="font-size: 1.1em;">${icon}</span>
-        <span>${message}</span>
-    `;
-    
-    document.body.appendChild(notification);
-    
-    // Auto remove after 3 seconds
-    setTimeout(() => {
-        notification.style.animation = 'slideOutRight 0.3s ease';
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.parentNode.removeChild(notification);
-            }
-        }, 300);
-    }, 3000);
-}
-
-// Add CSS animations for notifications
-if (!document.querySelector('#notification-styles')) {
-    const style = document.createElement('style');
-    style.id = 'notification-styles';
-    style.textContent = `
-        @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        @keyframes slideOutRight {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-        
-        .btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-        
-        .fa-spin {
-            animation: fa-spin 1s infinite linear;
-        }
-        
-        @keyframes fa-spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-        // Contact form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
+        document.getElementById('downloadCV').addEventListener('click', function(e) {
             e.preventDefault();
             
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
+            // Show loading state
+            const originalText = this.innerHTML;
+            const originalClasses = this.className;
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            this.className = 'btn btn-outline';
+            this.disabled = true;
             
-            // In a real implementation, you would send this data to a server
-            // For demonstration, we'll just show an alert
-            alert(`Thank you ${name}! Your message has been sent. I'll get back to you soon at ${email}.`);
+            // Your CV file path - adjust based on your folder structure
+            const cvUrl = './assets/CV/A.J.M Nazeem - Stack Developer..pdf';
             
-            // Reset form
-            this.reset();
+            // Simulate download process
+            setTimeout(() => {
+                try {
+                    // Create download link
+                    const link = document.createElement('a');
+                    link.href = cvUrl;
+                    link.download = 'A.J.M_Nazeem_FullStack_Developer_CV.pdf';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    // Success feedback
+                    showNotification('📄 CV downloaded successfully!', 'success');
+                    
+                } catch (error) {
+                    console.error('Download error:', error);
+                    // Fallback: Open in new tab
+                    window.open(cvUrl, '_blank');
+                    showNotification('📄 Opening CV in new tab...', 'info');
+                }
+                
+                // Restore button state
+                this.innerHTML = originalText;
+                this.className = originalClasses;
+                this.disabled = false;
+                
+            }, 1000);
         });
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.custom-notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 90px;
+                right: 30px;
+                padding: 12px 20px;
+                background: ${type === 'success' ? 'var(--accent)' : 'var(--primary)'};
+                color: white;
+                border-radius: 10px;
+                box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+                z-index: 10000;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideInRight 0.3s ease;
+                border-left: 4px solid ${type === 'success' ? '#00cec9' : '#6c5ce7'};
+            `;
+            
+            const icon = type === 'success' ? '✓' : '📄';
+            notification.innerHTML = `
+                <span style="font-size: 1.1em;">${icon}</span>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS animations for notifications
+        if (!document.querySelector('#notification-styles')) {
+            const style = document.createElement('style');
+            style.id = 'notification-styles';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                
+                @keyframes slideOutRight {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+                
+                .btn:disabled {
+                    opacity: 0.7;
+                    cursor: not-allowed;
+                    transform: none !important;
+                }
+                
+                .fa-spin {
+                    animation: fa-spin 1s infinite linear;
+                }
+                
+                @keyframes fa-spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
 
         // Go Live functionality
         document.querySelectorAll('.go-live-btn').forEach(button => {
